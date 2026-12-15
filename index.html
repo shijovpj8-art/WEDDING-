@@ -794,12 +794,28 @@ if("IntersectionObserver" in window) {
 }
 
 
-// Background music
+// Background music (with 1.5x Web Audio volume boost)
 
 const music = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
 
-music.volume = 1.0;
+let audioCtx;
+let gainNode;
+
+function initAudioBoost() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+    const source = audioCtx.createMediaElementSource(music);
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 1.5; // 1.5x volume boost (150%)
+    source.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
 
 function setPlayingUI(isPlaying) {
   musicButton.textContent = isPlaying ? "Ⅱ" : "♫";
@@ -812,6 +828,7 @@ function setPlayingUI(isPlaying) {
 async function toggleMusic() {
   if (music.paused) {
     try {
+      initAudioBoost();
       await music.play();
       setPlayingUI(true);
     } catch (error) {
@@ -827,6 +844,7 @@ async function toggleMusic() {
 // Automatically start music on the guest's first tap or click anywhere
 function autoStartMusic() {
   if (music.paused) {
+    initAudioBoost();
     music.play().then(() => {
       setPlayingUI(true);
     }).catch(() => {});
