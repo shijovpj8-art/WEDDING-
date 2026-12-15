@@ -265,6 +265,36 @@ section {
 .invitation h2 {
   font-size: clamp(46px,8vw,80px);
   color: var(--dark);
+  margin-top: 14px;
+}
+
+.family-block {
+  max-width: 680px;
+  margin: 18px auto 10px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.family-names {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(22px, 4.5vw, 28px);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.family-sub {
+  font-size: 13px;
+  color: #6b6152;
+  margin-top: 2px;
+}
+
+.family-connector {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #836b42;
+  margin: 10px 0;
 }
 
 .verse {
@@ -513,7 +543,7 @@ footer p {
     <div class="ornament">──── ♡ ────</div>
 
     <p class="hero-date">04 . 02 . 2027</p>
-    <p>Thursday | 8:00 AM</p>
+    <p>Thursday | 10:30 AM</p>
 
     <p class="hero-note">
       Two hearts. One faith. One forever.
@@ -540,24 +570,36 @@ footer p {
 
     <br>
 
-    <p class="description">
-      With the blessings of Almighty God
-      and our beloved families,
-      we joyfully invite you to celebrate
-      the sacred occasion of our wedding.
-    </p>
+    <div class="family-block">
+      <p class="description" style="margin-bottom: 12px;">
+        With the blessings of Almighty God,
+      </p>
+
+      <p class="family-names">Mr. Joy P.V. &amp; Mrs. Shiji Joy</p>
+      <p class="family-sub">along with Shino Joy &bull; Palackal (H), Thuppampady</p>
+
+      <p class="family-connector">and</p>
+
+      <p class="family-names">Mr. Poulose M.V. &amp; Mrs. Annie Paul</p>
+      <p class="family-sub">along with Basil Paul &bull; Mulerickal (H), Cherai</p>
+
+      <p class="description" style="margin-top: 14px;">
+        cordially invite your esteemed presence and prayers<br>
+        on the sacred occasion of the marriage of their beloved children
+      </p>
+    </div>
 
     <h2>Shijo &amp; Berny</h2>
 
     <div class="ornament">──── ♡ ────</div>
 
     <p>Thursday, 4 February 2027</p>
-    <p>At 8:00 AM</p>
+    <p>At 10:30 AM</p>
 
     <br>
 
     <h3 style="font-size:27px;">
-      Mulamthuruthy Marthoman Cathedral Church
+      Mulanthuruthy Marthoman Jacobite Syrian Cathedral
     </h3>
 
     <p>Kerala, India</p>
@@ -565,7 +607,7 @@ footer p {
     <br>
 
     <p>
-      Reception at the Church Hall
+      Reception at <strong>Mulanthuruthy Church Community Hall</strong>
     </p>
 
     <br>
@@ -634,18 +676,18 @@ footer p {
       <h3>Holy Matrimony</h3>
 
       <p>Thursday, 4 February 2027</p>
-      <p><strong>8:00 AM</strong></p>
+      <p><strong>10:30 AM</strong></p>
 
       <p>
-        Mulamthuruthy Marthoman
-        Cathedral Church<br>
+        Mulanthuruthy Marthoman<br>
+        Jacobite Syrian Cathedral<br>
         Kerala, India
       </p>
 
       <a class="btn"
          target="_blank"
          rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=Mulamthuruthy+Marthoman+Cathedral+Church+Kerala">
+         href="https://www.google.com/maps/search/?api=1&query=Marthoma+Jacobite+Syrian+Chapel+Mulanthuruthy">
          Get Directions
       </a>
 
@@ -662,12 +704,12 @@ footer p {
       <p>Thursday, 4 February 2027</p>
 
       <p>
-        <strong>Church Hall</strong>
+        <strong>Mulanthuruthy Church Community Hall</strong>
       </p>
 
       <p>
-        Mulamthuruthy Marthoman
-        Cathedral Church
+        Mulanthuruthy Marthoman<br>
+        Jacobite Syrian Cathedral
       </p>
 
       <p>
@@ -678,7 +720,7 @@ footer p {
       <a class="btn"
          target="_blank"
          rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=Mulamthuruthy+Marthoman+Cathedral+Church+Kerala">
+         href="https://www.google.com/maps/search/?api=1&query=Marthoma+Jacobite+Syrian+Chapel+Mulanthuruthy">
         View Location
       </a>
     </article>
@@ -762,7 +804,7 @@ footer p {
 // Wedding countdown — Indian Standard Time
 
 const weddingDate =
-  new Date("2027-02-04T08:00:00+05:30").getTime();
+  new Date("2027-02-04T10:30:00+05:30").getTime();
 
 function updateCountdown() {
 
@@ -890,10 +932,10 @@ function addCalendar() {
     "BEGIN:VEVENT",
     "UID:shijo-berny-wedding-20270204",
     "DTSTAMP:" + stamp,
-    "DTSTART:20270204T023000Z",
+    "DTSTART:20270204T050000Z",
     "SUMMARY:Shijo and Berny Wedding",
-    "LOCATION:Mulamthuruthy Marthoman Cathedral Church",
-    "DESCRIPTION:Wedding ceremony at 8 AM IST. Reception at Church Hall.",
+    "LOCATION:Mulanthuruthy Marthoman Jacobite Syrian Cathedral",
+    "DESCRIPTION:Wedding ceremony at 10:30 AM IST. Reception at Mulanthuruthy Church Community Hall.",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n") + "\r\n";
@@ -922,7 +964,7 @@ async function shareInvitation() {
 
   const data = {
     title:"Shijo & Berny Wedding",
-    text:"Join us on 4 February 2027 at 8 AM!",
+    text:"Join us on 4 February 2027 at 10:30 AM!",
     url:window.location.href.split("#")[0]
   };
 
