@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,6 +50,59 @@ button,input,select,textarea {
 
 button,a {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Welcome Splash Overlay (unlocks automatic music on mobile & desktop) */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(circle at center, #23322a 0%, #131b17 100%);
+  color: #fff8e9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.welcome-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-overlay h2 {
+  font-size: clamp(44px, 9vw, 76px);
+  color: #dfc79a;
+  margin: 10px 0;
+}
+
+.welcome-overlay p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  color: #e3d2b2;
+}
+
+.welcome-btn {
+  padding: 15px 34px;
+  background: transparent;
+  border: 1px solid #dfc79a;
+  color: #dfc79a;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.welcome-btn:hover {
+  background: #dfc79a;
+  color: var(--dark);
 }
 
 nav {
@@ -142,7 +194,6 @@ nav a {
   font-style: italic;
   margin-top: 18px;
   white-space: nowrap;
-}
 }
 
 .ornament {
@@ -332,7 +383,6 @@ section {
   font-style: italic;
 }
 
-
 footer {
   background: var(--dark);
   color: #e3d2b2;
@@ -349,22 +399,6 @@ footer p {
   font-size: 11px;
   letter-spacing: 2px;
   margin-top: 12px;
-}
-
-.music-btn {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 200;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid #dfc79a;
-  background: var(--dark);
-  color: #dfc79a;
-  font-size: 23px;
-  cursor: pointer;
-  box-shadow: 0 3px 15px #0003;
 }
 
 .reveal.pending {
@@ -444,6 +478,14 @@ footer p {
 
 <body>
 
+<!-- Welcome Cover Overlay -->
+<div class="welcome-overlay" id="welcomeOverlay" onclick="openInvitation()">
+  <p>Wedding Invitation</p>
+  <h2>Shijo &amp; Berny</h2>
+  <div class="ornament">──── ♡ ────</div>
+  <button class="welcome-btn" type="button">Open Invitation</button>
+</div>
+
 <!-- Navigation -->
 
 <nav>
@@ -453,7 +495,6 @@ footer p {
     <li><a href="#invitation" class="hide-mobile">INVITATION</a></li>
     <li><a href="#events">EVENTS</a></li>
     <li><a href="#gallery">GALLERY</a></li>
-    
   </ul>
 </nav>
 
@@ -699,8 +740,6 @@ footer p {
   </div>
 </section>
 
-
-
 <!-- Footer -->
 
 <footer>
@@ -717,18 +756,9 @@ footer p {
 
 <!-- Background Music -->
 
-<audio id="weddingMusic" src="music.mp3" loop preload="auto" playsinline></audio>
-
-<button class="music-btn" id="musicButton"
-        onclick="toggleMusic()"
-        aria-label="Play background music">
-  ♫
-</button>
+<audio id="weddingMusic" src="music.mp3" loop preload="auto" autoplay playsinline></audio>
 
 <script>
-
-
-
 // Wedding countdown — Indian Standard Time
 
 const weddingDate =
@@ -796,10 +826,10 @@ if("IntersectionObserver" in window) {
 }
 
 
-// Background music (with 1.5x Web Audio volume boost)
+// Background music (automatic play with 1.5x Web Audio volume boost)
 
 const music = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicButton");
+const welcomeOverlay = document.getElementById("welcomeOverlay");
 
 let audioCtx;
 let gainNode;
@@ -819,44 +849,29 @@ function initAudioBoost() {
   }
 }
 
-function setPlayingUI(isPlaying) {
-  musicButton.textContent = isPlaying ? "Ⅱ" : "♫";
-  musicButton.setAttribute(
-    "aria-label",
-    isPlaying ? "Pause background music" : "Play background music"
-  );
-}
-
-async function toggleMusic() {
-  if (music.paused) {
-    try {
-      initAudioBoost();
-      await music.play();
-      setPlayingUI(true);
-    } catch (error) {
-      console.error("Audio playback failed:", error);
-      alert("Tap the page once and press ♫ again to play music.");
-    }
-  } else {
-    music.pause();
-    setPlayingUI(false);
-  }
-}
-
-// Automatically start music on the guest's first tap or click anywhere
-function autoStartMusic() {
+function startWeddingMusic() {
   if (music.paused) {
     initAudioBoost();
     music.play().then(() => {
-      setPlayingUI(true);
+      document.removeEventListener("click", startWeddingMusic);
+      document.removeEventListener("touchstart", startWeddingMusic);
+      document.removeEventListener("keydown", startWeddingMusic);
     }).catch(() => {});
   }
-  document.removeEventListener("click", autoStartMusic);
-  document.removeEventListener("touchstart", autoStartMusic);
 }
 
-document.addEventListener("click", autoStartMusic);
-document.addEventListener("touchstart", autoStartMusic);
+function openInvitation() {
+  welcomeOverlay.classList.add("hidden");
+  startWeddingMusic();
+}
+
+// Attempt immediate autoplay when the page opens
+window.addEventListener("load", startWeddingMusic);
+
+// Fallback: start automatically on any tap, touch, or click
+document.addEventListener("click", startWeddingMusic);
+document.addEventListener("touchstart", startWeddingMusic);
+document.addEventListener("keydown", startWeddingMusic);
 
 
 // Download calendar invitation
@@ -926,10 +941,6 @@ async function shareInvitation() {
     }
   }
 }
-
-
-
-
 </script>
 
 </body>
