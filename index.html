@@ -330,39 +330,6 @@ section {
   font-style: italic;
 }
 
-.rsvp-form {
-  max-width: 520px;
-  margin: 30px auto;
-  text-align: left;
-}
-
-.rsvp-form label {
-  display: block;
-  font-size: 12px;
-  margin: 15px 0 6px;
-}
-
-.rsvp-form input,
-.rsvp-form select,
-.rsvp-form textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d9cdb6;
-  background: #fffdf8;
-  border-radius: 0;
-  color: var(--text);
-}
-
-.rsvp-form .btn {
-  width: 100%;
-  margin: 22px 0 0;
-}
-
-#rsvpStatus {
-  font-size: 12px;
-  margin-top: 12px;
-  text-align: center;
-}
 
 footer {
   background: var(--dark);
@@ -484,7 +451,7 @@ footer p {
     <li><a href="#invitation" class="hide-mobile">INVITATION</a></li>
     <li><a href="#events">EVENTS</a></li>
     <li><a href="#gallery">GALLERY</a></li>
-    <li><a href="#rsvp">RSVP</a></li>
+    
   </ul>
 </nav>
 
@@ -730,55 +697,7 @@ footer p {
   </div>
 </section>
 
-<!-- RSVP -->
 
-<section id="rsvp">
-  <div class="reveal">
-    <p class="section-label">Kindly respond</p>
-    <h2 class="section-title">Will You Join Us?</h2>
-
-    <p class="description">
-      We would be delighted to have you
-      celebrate this beautiful occasion with us.
-    </p>
-
-    <form class="rsvp-form" id="rsvpForm">
-
-      <label for="guestName">Your Name</label>
-      <input id="guestName" required maxlength="100"
-             placeholder="Full name">
-
-      <label for="attendance">Will you attend?</label>
-      <select id="attendance" required>
-        <option value="">Please select</option>
-        <option>Joyfully Accept</option>
-        <option>Regretfully Decline</option>
-      </select>
-
-      <label for="guestCount">Number of Guests</label>
-      <select id="guestCount">
-        <option value="1">1 Guest</option>
-        <option value="2">2 Guests</option>
-        <option value="3">3 Guests</option>
-        <option value="4">4 Guests</option>
-        <option value="5">5 Guests</option>
-        <option value="0">Not attending</option>
-      </select>
-
-      <label for="message">Message for the Couple</label>
-      <textarea id="message" rows="4"
-                maxlength="500"
-                placeholder="Your wishes and blessings"></textarea>
-
-      <button class="btn" type="submit">
-        Send RSVP via WhatsApp
-      </button>
-
-      <p id="rsvpStatus" role="status"></p>
-
-    </form>
-  </div>
-</section>
 
 <!-- Footer -->
 
@@ -808,10 +727,7 @@ footer p {
 
 <script>
 
-// ENTER YOUR WHATSAPP NUMBER HERE LATER.
-// Include country code 91, without + or spaces.
 
-const WHATSAPP_NUMBER = "";
 
 // Wedding countdown — Indian Standard Time
 
@@ -978,48 +894,7 @@ async function shareInvitation() {
 }
 
 
-// Send RSVP through WhatsApp
 
-document.getElementById("rsvpForm")
-.addEventListener("submit",function(event) {
-
-  event.preventDefault();
-
-  const status = document.getElementById("rsvpStatus");
-
-  if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    status.textContent =
-      "RSVP contact number will be updated soon.";
-    return;
-  }
-
-  const name =
-    document.getElementById("guestName").value;
-
-  const attendance =
-    document.getElementById("attendance").value;
-
-  const guests =
-    attendance === "Regretfully Decline" ? "0" :
-    document.getElementById("guestCount").value;
-
-  const message =
-    document.getElementById("message").value;
-
-  const text =
-    "Wedding RSVP - Shijo & Berny\n\n" +
-    "Name: " + name + "\n" +
-    "Attendance: " + attendance + "\n" +
-    "Number of Guests: " + guests + "\n" +
-    "Message: " + message;
-
-  window.location.href =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(text);
-
-  status.textContent =
-    "Please send your RSVP message in WhatsApp.";
-});
 
 </script>
 
