@@ -715,9 +715,7 @@ footer p {
 
 <!-- Background Music -->
 
-<audio id="weddingMusic" loop preload="none">
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+<audio id="weddingMusic" src="music.mp3" loop preload="auto" playsinline></audio>
 
 <button class="music-btn" id="musicButton"
         onclick="toggleMusic()"
@@ -803,26 +801,42 @@ const musicButton = document.getElementById("musicButton");
 
 music.volume = 0.5;
 
-async function toggleMusic() {
+function setPlayingUI(isPlaying) {
+  musicButton.textContent = isPlaying ? "Ⅱ" : "♫";
+  musicButton.setAttribute(
+    "aria-label",
+    isPlaying ? "Pause background music" : "Play background music"
+  );
+}
 
-  if(music.paused) {
+async function toggleMusic() {
+  if (music.paused) {
     try {
       await music.play();
-      musicButton.textContent = "Ⅱ";
-      musicButton.setAttribute(
-        "aria-label","Pause background music"
-      );
-    } catch(error) {
-      alert("Wedding music will be available soon.");
+      setPlayingUI(true);
+    } catch (error) {
+      console.error("Audio playback failed:", error);
+      alert("Tap the page once and press ♫ again to play music.");
     }
   } else {
     music.pause();
-    musicButton.textContent = "♫";
-    musicButton.setAttribute(
-      "aria-label","Play background music"
-    );
+    setPlayingUI(false);
   }
 }
+
+// Automatically start music on the guest's first tap or click anywhere
+function autoStartMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      setPlayingUI(true);
+    }).catch(() => {});
+  }
+  document.removeEventListener("click", autoStartMusic);
+  document.removeEventListener("touchstart", autoStartMusic);
+}
+
+document.addEventListener("click", autoStartMusic);
+document.addEventListener("touchstart", autoStartMusic);
 
 
 // Download calendar invitation
